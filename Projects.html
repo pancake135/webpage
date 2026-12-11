@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects</title>
+    <link rel="stylesheet" href="stylesheet.css">
+</head>
+<body>
+    <!-- 로딩 화면 -->
+    <div class="loading" id="loading">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+    </div>
+
+    <!-- 헤더 -->
+    <header>
+        <a href="main.html" class="h">My webpage</a>
+        <button class="menu-icon" id="menu-icon">
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+
+    <nav class="side-menu" id="side-menu">
+        <a href="main.html">Home</a>
+        <a href="Profile.html">Profile</a>
+        <a href="Projects.html" class="active">Projects</a>
+    </nav>
+
+    <!-- 메인 -->
+    <main class="page">
+        <h1>Projects list</h1>
+
+        <!-- 분류 버튼 (누르면 그 분류만 보임) -->
+        <div class="filter-list">
+            <button class="filter-btn selected" data-tag="all">All</button>
+            <button class="filter-btn" data-tag="web">Web</button>
+            <button class="filter-btn" data-tag="java">Java</button>
+            <button class="filter-btn" data-tag="c">C</button>
+            <button class="filter-btn" data-tag="python">Python</button>
+            <button class="filter-btn" data-tag="video">Video</button>
+        </div>
+
+        <!-- 프로젝트 카드 -->
+        <!-- data-tags에 분류를 띄어쓰기로 적으면 필터에 걸림 -->
+        <div class="project-list">
+
+            <a class="project-card" data-tags="web">
+                <h3>My webpage</h3>
+                <div class="tag-list">
+                    <span class="tag">HTML</span>
+                    <span class="tag">CSS</span>
+                    <span class="tag">JavaScript</span>
+                </div>
+                <p>지금 보고 있는 개인 웹사이트. 로딩 화면, 햄버거 메뉴, 프로젝트 필터를 직접 만들었습니다.</p>
+            </a>
+
+            <a class="project-card" data-tags="java">
+                <h3>행운의 룰렛</h3>
+                <div class="tag-list">
+                    <span class="tag">Java</span>
+                    <span class="tag">Swing</span>
+                </div>
+                <p>메뉴마다 가중치를 줘서 돌리는 룰렛 프로그램. 뭘 먹을지 고민될 때 쓰려고 만들었습니다.</p>
+            </a>
+
+            <a class="project-card" data-tags="java">
+                <h3>몽타주 수사관</h3>
+                <div class="tag-list">
+                    <span class="tag">Java</span>
+                    <span class="tag">Swing</span>
+                    <span class="tag">Team</span>
+                </div>
+                <p>목격자 진술을 보고 얼굴 부품을 조합해 범인 몽타주를 만들면 일치율을 알려 주는 게임. 3인 팀 프로젝트.</p>
+            </a>
+
+            <a target="_blank" class="project-card" data-tags="c">
+                <h3>libft</h3>
+                <div class="tag-list">
+                    <span class="tag">C</span>
+                    <span class="tag">42</span>
+                </div>
+                <p>memset, memcpy, strlcpy, strdup 같은 C 표준 함수를 직접 구현한 나만의 라이브러리.</p>
+            </a>
+
+            <a class="project-card" data-tags="python">
+                <h3>DANCE Coding Challenge</h3>
+                <div class="tag-list">
+                    <span class="tag">Python</span>
+                    <span class="tag">Algorithm</span>
+                </div>
+                <p>차수마다 하·중·상 난이도 문제를 파이썬으로 풀고, 풀이 과정을 활동일지로 정리했습니다.</p>
+            </a>
+
+            <a class="project-card" data-tags="video">
+                <h3>기생충 × 설국열차</h3>
+                <div class="tag-list">
+                    <span class="tag">Video</span>
+                    <span class="tag">Essay</span>
+                </div>
+                <p>봉준호 감독의 두 영화를 비교한 3분 이내의 오디오비주얼 에세이. 영화비평 수업 기말 과제.</p>
+            </a>
+
+        </div>
+    </main>
+
+    <!-- 푸터 -->
+    <footer>
+        <span>ujchoi</span>
+        <a href="https://github.com/pancake135" target="_blank">GitHub</a>
+        <a href="#">Instagram</a>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

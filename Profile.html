@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+    <link rel="stylesheet" href="stylesheet.css">
+</head>
+<body>
+    <!-- 로딩 화면 -->
+    <div class="loading" id="loading">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+    </div>
+
+    <!-- 헤더 -->
+    <header>
+        <a href="main.html" class="h">My webpage</a>
+        <button class="menu-icon" id="menu-icon">
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+
+    <nav class="side-menu" id="side-menu">
+        <a href="main.html">Home</a>
+        <a href="Profile.html" class="active">Profile</a>
+        <a href="Projects.html">Projects</a>
+    </nav>
+
+    <!-- 메인 -->
+    <main class="page">
+
+        <!-- 이름, 사진 -->
+        <section class="intro">
+            <img src="profile.jpg" alt="프로필 사진" class="profile-img">
+            <div>
+                <h1>최우진</h1>
+                <p class="tagline">Software student at Daegu University</p>
+                <div class="sns">
+                    <a href="https://github.com/pancake135" target="_blank">GitHub</a>
+                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=dejabi777@gmail.com" target="_blank">Email</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 자기소개 -->
+        <section>
+            <h2>About me</h2>
+            <p>안녕하세요! 대구대학교에서 소프트웨어를 공부하고 있는 최우진입니다.</p>
+            <p>웹, 자바, C, 파이썬을 수업과 교내 활동에서 직접 만들어 보며 배우고 있습니다.</p>
+        </section>
+
+        <!-- 할 줄 아는 것 -->
+        <section>
+            <h2>Hard Skills</h2>
+            <div class="skill-list">
+                <div class="skill-card">
+                    <p class="skill-name">HTML / CSS</p>
+                    <p class="skill-where">웹프로그래밍 수업</p>
+                </div>
+                <div class="skill-card">
+                    <p class="skill-name">JavaScript</p>
+                    <p class="skill-where">Todo List, 다크 모드</p>
+                </div>
+                <div class="skill-card">
+                    <p class="skill-name">Java</p>
+                    <p class="skill-where">Swing GUI 프로그램</p>
+                </div>
+                <div class="skill-card">
+                    <p class="skill-name">C</p>
+                    <p class="skill-where">42 libft</p>
+                </div>
+                <div class="skill-card">
+                    <p class="skill-name">Python</p>
+                    <p class="skill-where">DANCE Coding Challenge</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 그 밖에 써 본 것 -->
+        <section>
+            <h2>Bonus Skills</h2>
+            <div class="tag-list">
+                <span class="tag">Git</span>
+                <span class="tag">GitHub</span>
+                <span class="tag">VS Code</span>
+                <span class="tag">Swing</span>
+                <span class="tag">localStorage</span>
+                <span class="tag">Generative AI</span>
+                <span class="tag">Video Editing</span>
+            </div>
+        </section>
+
+        <!-- 활동 (최근 것이 위로) -->
+        <section>
+            <h2>Activities</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <p class="timeline-date">2026</p>
+                    <div>
+                        <h3>DANCE Coding Challenge</h3>
+                        <p>대구대 SW중심대학사업단 코딩 챌린지. 차수마다 하·중·상 문제를 파이썬으로 풀고 활동일지를 작성</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <p class="timeline-date">2026</p>
+                    <div>
+                        <h3>자바프로그래밍 팀 프로젝트</h3>
+                        <p>3인 팀으로 Swing을 이용한 UI형 자바 프로그램 제작, 1분 시연 영상 발표</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <p class="timeline-date">2026</p>
+                    <div>
+                        <h3>AI와 함께 하는 MC 영상제</h3>
+                        <p>대구대 SW중심대학사업단 공모전 AI 부문에 2인 팀으로 참가</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <p class="timeline-date">2026</p>
+                    <div>
+                        <h3>42 libft</h3>
+                        <p>C 표준 라이브러리 함수(memset, memcpy, strdup 등)를 직접 구현</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 푸터 -->
+    <footer>
+        <span>ujchoi</span>
+        <a href="https://github.com/pancake135" target="_blank">GitHub</a>
+        <a href="#">Instagram</a>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

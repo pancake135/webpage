@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,24 +7,48 @@
     <link rel="stylesheet" href="stylesheet.css">
 </head>
 <body>
+    <!-- 로딩 화면 -->
+    <div class="loading" id="loading">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+    </div>
+
+    <!-- 헤더 -->
     <header>
-        <a href="main.html">My webpage</a>
+        <a href="main.html" class="h">My webpage</a>
+        <button class="menu-icon" id="menu-icon">
+            <span></span>
+            <span></span>
+        </button>
     </header>
 
-    <main>
-        <div>
-            <div>
-                <!-- <a href="Profile.html">Profile</a>
-                <a href="Projects.html">Projects</a> -->
+    <!-- 햄버거 버튼 누르면 나오는 메뉴 -->
+    <nav class="side-menu" id="side-menu">
+        <a href="main.html" class="active">Home</a>
+        <a href="Profile.html">Profile</a>
+        <a href="Projects.html">Projects</a>
+    </nav>
+
+    <!-- 메인 -->
+    <main class="home">
+        <div class="menu">
+            <div class="menu-row">
+                <a href="Profile.html" class="menu-btn">Profile</a>
+                <a href="Projects.html" class="menu-btn">Projects</a>
             </div>
-            <!-- <a href="Todo_List.html">Todo List</a> -->
         </div>
+
     </main>
 
+    <!-- 푸터 -->
     <footer>
-        <!-- <p>@2026 ujchoi</p> -->
+        <span>ujchoi</span>
+        <a href="https://github.com/pancake135">GitHub</a>
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=dejabi777@gmail.com">Email</a>
     </footer>
 
-    <script></script>
+    <script src="script.js"></script>
 </body>
 </html>

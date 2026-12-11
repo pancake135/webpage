@@ -20,22 +20,441 @@ a{
     text-decoration: none;
 }
 
+/* ===== 헤더 ===== */
 header{
     position: fixed;
-    width: 1;
-    height: 60px;
-    padding: 0 30px;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 75px;
+    padding: 0 32px;
     display: flex;
-    justify-self: space-between;
+    justify-content: space-between;
     align-items: center;
-    background-color: rgb(10, 10, 22, 0.5);
+    background-color: rgba(10, 10, 22, 0.4);
+    backdrop-filter: blur(12px);/* 뒤 배경이 흐리게 보이는 효과 */
     z-index: 10;
 }
 
+/* 로고 */
 .h{
-    font-size: 20px;
+    position: relative;
+    font-size: 18px;
 }
 
-.h:hover{
-    color: blanchedalmond;
+/* 로고 밑줄 */
+.h::after{
+    content: "";
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 0;
+    height: 1px;
+    background-color: #b20d31;
+    transition: width 0.2s;
+}
+
+/* 마우스 올리면 밑줄이 왼쪽부터 쭉 그어짐 */
+.h:hover::after{
+    left: 0;
+    width: 100%;
+}
+
+/* 햄버거 버튼 (선 2개) */
+.menu-icon{
+    width: 32px;
+    height: 32px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+}
+
+.menu-icon span{
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: #e4e5ea;
+    transition: transform 0.3s;
+}
+
+/* 메뉴가 열리면 선 2개가 X자로 */
+.menu-icon.open span:nth-child(1){
+    transform: translateY(5px) rotate(45deg);
+}
+
+.menu-icon.open span:nth-child(2){
+    transform: translateY(-5px) rotate(-45deg);
+}
+
+/* ===== 햄버거 메뉴 ===== */
+.side-menu{
+    position: fixed;
+    top: 75px;
+    right: 0;
+    width: 260px;
+    height: calc(100vh - 75px);
+    padding: 40px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    background-color: rgba(10, 10, 22, 0.85);
+    backdrop-filter: blur(12px);
+    z-index: 9;
+    transform: translateX(100%); /* 처음엔 화면 오른쪽 밖에 숨김 */
+    transition: transform 0.3s;
+}
+
+.side-menu.open{
+    transform: translateX(0); /* 열리면 화면 안으로 */
+}
+
+.side-menu a:hover,
+.side-menu a.active{
+    color: #d41d32;
+}
+
+/* ===== 메인 화면 (배경 사진) ===== */
+.home{
+    flex: 1;
+    position: relative; /* 사진 출처 바 위치 기준 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 100px 32px 80px;
+    background-image: url("backgroundPoto.png");
+    background-size: cover;
+    background-position: center;
+    background-color: #2b2c36;
+}
+
+/* ===== 메뉴 버튼 ===== */
+.menu{
+    width: 100%;
+    max-width: 576px;
+}
+
+.menu-row{
+    display: flex; /* 두 버튼을 딱 붙여서 가로로 */
+}
+
+.menu-btn{
+    display: block;
+    flex: 1;
+    padding: 16px 0;
+    text-align: center;
+    background-color: rgba(10, 10, 22, 0.4);
+    backdrop-filter: blur(12px);
+    transition: background-color 0.2s;
+}
+
+.menu-btn:hover{
+    background-color: rgba(10, 10, 22, 0.6);
+}
+
+/* 두 번째 버튼 왼쪽에 세로 구분선 */
+.menu-row .menu-btn + .menu-btn{
+    border-left: 2px solid rgba(228, 229, 234, 0.7);
+}
+
+.todo-btn{
+    margin-top: 16px;
+}
+
+.credit a{
+    border-bottom: 1px solid #e4e5ea;
+}
+
+/* ===== 푸터 ===== */
+footer{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    background-color: #0a0a16;
+}
+
+footer a{
+    font-size: 14px;
+    transition: color 0.2s;
+}
+
+footer a:hover{
+    color: #d41d32;
+}
+
+/* ===== 로딩 화면 ===== */
+.loading{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    background-color: #0a0a16;
+    z-index: 50;
+    transition: opacity 0.5s;
+}
+
+.loading.hide{
+    opacity: 0;
+    pointer-events: none; /* 안 보일 때는 클릭 막지 않게 */
+}
+
+.dot{
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background-color: #b20d31;
+    animation: bounce 1.5s infinite;
+}
+
+/* 점마다 시작 시간을 조금씩 늦추기 */
+.dot:nth-child(2){ animation-delay: 0.1s; }
+.dot:nth-child(3){ animation-delay: 0.2s; }
+.dot:nth-child(4){ animation-delay: 0.3s; }
+
+@keyframes bounce{
+    0%   { transform: translateY(0); }
+    25%  { transform: translateY(-40px); }
+    50%  { transform: translateY(40px); }
+    75%  { transform: translateY(0); }
+    100% { transform: translateY(0); }
+}
+
+
+/* ===== Profile, Projects 공통 ===== */
+.page{
+    flex: 1;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 130px 32px 80px;
+}
+
+.page h1{
+    font-size: 36px;
+    font-weight: normal;
+    margin-bottom: 8px;
+}
+
+.page section{
+    margin-bottom: 56px;
+}
+
+/* 제목 앞에 빨간 막대 */
+.page h2{
+    font-size: 22px;
+    font-weight: normal;
+    margin-bottom: 20px;
+    padding-left: 14px;
+    border-left: 3px solid #b20d31;
+}
+
+.page section p{
+    line-height: 1.8;
+    margin-bottom: 10px;
+    color: #c4c5cc;
+}
+
+/* 작은 태그 (Git, Java 같은 것) */
+.tag-list{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tag{
+    padding: 4px 12px;
+    font-size: 13px;
+    border: 1px solid rgba(228, 229, 234, 0.4);
+}
+
+/* ===== Profile ===== */
+.intro{
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.profile-img{
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover; /* 사진 비율 안 찌그러지게 */
+    background-color: #2b2c36;
+    border: 2px solid #b20d31;
+}
+
+.tagline{
+    color: #9a9ba5 !important;
+    margin-bottom: 16px !important;
+}
+
+.sns{
+    display: flex;
+    gap: 20px;
+    font-size: 14px;
+}
+
+.sns a{
+    border-bottom: 1px solid #e4e5ea;
+}
+
+.sns a:hover{
+    color: #d41d32;
+    border-color: #d41d32;
+}
+
+.skill-list{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);   /* 한 줄에 3개 */
+    gap: 16px;
+}
+
+.skill-card{
+    padding: 20px;
+    background-color: #2b2c36;
+    border-bottom: 2px solid #b20d31;
+}
+
+.skill-card .skill-name{
+    font-size: 18px;
+    color: #e4e5ea;
+    margin-bottom: 4px;
+}
+
+.skill-card .skill-where{
+    font-size: 13px;
+    margin: 0;
+    color: #9a9ba5;
+}
+
+.lang-list{
+    list-style: none;
+}
+
+.lang-list li{
+    padding: 12px 0;
+    border-bottom: 1px solid #2b2c36;
+    color: #9a9ba5;
+}
+
+.lang-list span{
+    display: inline-block;
+    width: 140px;
+    color: #e4e5ea;
+}
+
+/* 활동 (왼쪽에 세로선) */
+.timeline{
+    border-left: 2px solid #2b2c36;
+    padding-left: 28px;
+}
+
+.timeline-item{
+    position: relative;
+    display: flex;
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+/* 세로선 위의 빨간 점 */
+.timeline-item::before{
+    content: "";
+    position: absolute;
+    left: -36px;
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #b20d31;
+}
+
+.timeline .timeline-date{
+    min-width: 60px;
+    color: #d41d32;
+    margin: 0;
+}
+
+.timeline h3{
+    font-size: 18px;
+    font-weight: normal;
+    margin-bottom: 4px;
+}
+
+.timeline-item div p{
+    font-size: 15px;
+    margin: 0;
+}
+
+/* ===== Projects ===== */
+.filter-list{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin: 24px 0 40px;
+}
+
+.filter-btn{
+    background: none;
+    border: none;
+    border-bottom: 1px solid transparent;
+    padding: 4px 0;
+    color: #9a9ba5;
+    font-family: inherit;
+    font-size: 16px;
+    letter-spacing: 3px;
+    cursor: pointer;
+}
+
+.filter-btn:hover{
+    color: #e4e5ea;
+}
+
+.filter-btn.selected{
+    color: #d41d32;
+    border-bottom: 1px solid #d41d32;
+}
+
+.project-list{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);   /* 한 줄에 2개 */
+    gap: 20px;
+}
+
+.project-card{
+    display: block;
+    padding: 28px;
+    background-color: #2b2c36;
+    border: 1px solid transparent;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.project-card:hover{
+    border-color: #b20d31;
+    transform: translateY(-4px);          /* 살짝 위로 */
+}
+
+.project-card h3{
+    font-size: 20px;
+    font-weight: normal;
+    margin-bottom: 14px;
+}
+
+.project-card .tag-list{
+    margin-bottom: 14px;
+}
+
+.project-card p{
+    font-size: 15px;
+    line-height: 1.7;
+    color: #9a9ba5;
 }
